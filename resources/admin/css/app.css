@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+/* Admin Dashboard Specific Styles */
+
+:root {
+  --admin-primary: #1e40af;
+  --admin-secondary: #7c3aed;
+  --admin-accent: #dc2626;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Add your admin dashboard custom styles here */
