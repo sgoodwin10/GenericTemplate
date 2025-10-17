@@ -7,14 +7,19 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
+    exclude: [
+      'tests/Browser/**',
+      'node_modules/**',
+    ],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
-      include: ['resources/user/js/**', 'resources/admin/js/**'],
+      include: ['resources/public/js/**', 'resources/user/js/**', 'resources/admin/js/**'],
     },
   },
   resolve: {
     alias: {
+      '@public': fileURLToPath(new URL('./resources/public/js', import.meta.url)),
       '@user': fileURLToPath(new URL('./resources/user/js', import.meta.url)),
       '@admin': fileURLToPath(new URL('./resources/admin/js', import.meta.url)),
       vue: 'vue/dist/vue.esm-bundler.js',

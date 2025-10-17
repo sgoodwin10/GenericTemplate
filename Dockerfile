@@ -1,9 +1,10 @@
-FROM php:8.2-fpm
+# Base stage - Production-ready PHP without Node.js
+FROM php:8.2-fpm AS base
 
 # Set working directory
 WORKDIR /var/www
 
-# Install system dependencies
+# Install system dependencies (without Node.js)
 RUN apt-get update && apt-get install -y \
     git \
     curl \
@@ -13,15 +14,8 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     zip \
     unzip \
-    ca-certificates \
-    gnupg
-
-# Install Node.js 22.x from NodeSource
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
-    apt-get install -y nodejs
-
-# Clear cache
-RUN apt-get clean && rm -rf /var/lib/apt/lists/*
+    procps \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install PHP extensions
 RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip
@@ -43,3 +37,28 @@ USER laravel
 # Expose port 9000 and start php-fpm server
 EXPOSE 9000
 CMD ["php-fpm"]
+
+
+# Development stage - Extends base with Node.js for local development
+FROM base AS development
+
+# Switch to root to install Node.js
+USER root
+
+# Install Node.js 22.x from NodeSource
+RUN apt-get update && \
+    apt-get install -y ca-certificates gnupg && \
+    curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
+    apt-get install -y nodejs && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Configure npm to use user-writable directory for global packages
+RUN mkdir -p /home/laravel/.npm-global && \
+    chown -R laravel:laravel /home/laravel/.npm-global
+
+# Switch back to laravel user
+USER laravel
+
+# Set npm global directory to user-writable location
+ENV NPM_CONFIG_PREFIX=/home/laravel/.npm-global
+ENV PATH=/home/laravel/.npm-global/bin:$PATH

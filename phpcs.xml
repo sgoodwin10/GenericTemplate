@@ -19,6 +19,11 @@
     <!-- Use PSR-12 as base standard -->
     <rule ref="PSR12"/>
 
+    <!-- Allow snake_case test method names (Laravel convention) -->
+    <rule ref="PSR1.Methods.CamelCapsMethodName">
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
+
     <!-- Show progress and colors -->
     <arg name="colors"/>
     <arg value="sp"/>

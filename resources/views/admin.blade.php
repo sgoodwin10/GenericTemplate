@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>{{ config('app.name', 'Default') }} - Admin Dashboard</title>
+        <title>{{ config('app.name', 'YOUR_APP_NAME') }} - Admin Dashboard</title>
         @vite(['resources/admin/css/app.css', 'resources/admin/js/app.ts'])
     </head>
     <body>
